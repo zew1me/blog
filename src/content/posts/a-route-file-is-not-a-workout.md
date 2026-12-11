@@ -56,10 +56,13 @@ version checked whether the file had any `<time>` elements. Route builders
 broke that immediately: they stamp synthetic timestamps, one on the first point
 or the same instant on every point.
 
-The rule that holds is simpler. A recording always spans a positive interval.
-A course never does, however many timestamps someone stamped on it. An empty or
-waypoint-only file has no interval either, and calling it a zero-distance
-course beats writing a phantom workout dated today.
+The rule the app uses now is simpler: a GPX file is a recording only if its
+timestamps span a positive interval. That catches the common cases, a single
+stamp or the same instant on every point. It is a heuristic, not a proof. A
+planner that writes increasing synthetic timestamps would span an interval and
+still read as a recording. An empty or waypoint-only file has no interval
+either, and calling it a zero-distance course beats writing a phantom workout
+dated today.
 
 Each format also checks for recording evidence first. A ride that embeds the
 course it followed is still a ride.
